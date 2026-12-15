@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2522
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitysystemsadministration.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2522")
+  (:iri-base "https://itonami.cloud/ns/community-systems-administration#")
+
+  (class :community-systems-administration/MaintenanceWindow
+    (:extends [:kotoba/Resource])
+    (:implements [:community-systems-administration/DomainGovernedArtifact])
+    (:primary-key :community-systems-administration/windowId)
+    (:required [:community-systems-administration/windowId :community-systems-administration/systemRef :community-systems-administration/startTimestamp :community-systems-administration/endTimestamp :community-systems-administration/isRecurring :community-systems-administration/urgencyLevel :community-systems-administration/systemId :community-systems-administration/decisionId])
+    (:invariant "An applied change's interval must lie INSIDE an approved maintenance window of that system; half-in is out; urgency does not create a window")
+    (:meaning "Hard invariant — interval containment"))
+
+  (class :community-systems-administration/ChangeFreeze
+    (:extends [:kotoba/Resource])
+    (:implements [:community-systems-administration/DomainGovernedArtifact])
+    (:primary-key :community-systems-administration/freezeId)
+    (:required [:community-systems-administration/freezeId :community-systems-administration/systemRef :community-systems-administration/startTimestamp :community-systems-administration/endTimestamp :community-systems-administration/reason :community-systems-administration/isActive :community-systems-administration/systemId])
+    (:invariant "The interval must not overlap any registered change freeze; an emergency that justifies breaking a freeze justifies editing the freeze recor")
+    (:meaning "Hard invariant — freeze integrity"))
+
+  (class :community-systems-administration/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-systems-administration/DomainGovernedArtifact])
+    (:primary-key :community-systems-administration/decisionId)
+    (:required [:community-systems-administration/decisionId :community-systems-administration/changeRequestId :community-systems-administration/outcome :community-systems-administration/rationale :community-systems-administration/decidedAt :community-systems-administration/requiresHumanApproval :community-systems-administration/requestId])
+    (:invariant "Pipeline order: intake → advise → govern → decide → commit/hold, with human-approval interrupt before commit.")
+    (:meaning "Langgraph StateGraph orchestration"))
+
+  (class :community-systems-administration/ChangeRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:community-systems-administration/DomainGovernedArtifact])
+    (:primary-key :community-systems-administration/requestId)
+    (:required [:community-systems-administration/requestId :community-systems-administration/systemRef :community-systems-administration/proposedIntervalStart :community-systems-administration/proposedIntervalEnd :community-systems-administration/urgencyClaim :community-systems-administration/submittedAt])
+    (:invariant "Interval arithmetic is performed by the physics.edn solvers; neither yields to the advisor's urgency.")
+    (:meaning "Physics solver validation"))
+
+  (class :community-systems-administration/PhysicalAiMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:community-systems-administration/DomainGovernedArtifact])
+    (:primary-key :community-systems-administration/measurementId)
+    (:required [:community-systems-administration/measurementId :community-systems-administration/systemRef :community-systems-administration/measuredAt :community-systems-administration/intervalStart :community-systems-administration/intervalEnd :community-systems-administration/confidence :community-systems-administration/systemId])
+    (:invariant "Every governance decision and applied change must produce an immutable audit ledger entry.")
+    (:meaning "Immutable audit trail"))
+
+  (class :community-systems-administration/ManagedSystem
+    (:extends [:kotoba/Resource])
+    (:implements [:community-systems-administration/DomainGovernedArtifact])
+    (:primary-key :community-systems-administration/systemId)
+    (:required [:community-systems-administration/systemId :community-systems-administration/systemName :community-systems-administration/environment :community-systems-administration/ownerActor :community-systems-administration/lastAuditAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A community IT system under administration, tracked by the sysadmin actor and governor."))
+
+  (relation :community-systems-administration/systemHasMaintenanceWindow
+    (:from :community-systems-administration/ManagedSystem)
+    (:to :community-systems-administration/MaintenanceWindow)
+    (:foreign-key :community-systems-administration/systemId))
+
+  (relation :community-systems-administration/systemHasChangeFreeze
+    (:from :community-systems-administration/ManagedSystem)
+    (:to :community-systems-administration/ChangeFreeze)
+    (:foreign-key :community-systems-administration/systemId))
+
+  (relation :community-systems-administration/changeRequestEvaluatedBy
+    (:from :community-systems-administration/ChangeRequest)
+    (:to :community-systems-administration/GovernanceDecision)
+    (:foreign-key :community-systems-administration/requestId))
+
+  (relation :community-systems-administration/systemMeasuredBy
+    (:from :community-systems-administration/ManagedSystem)
+    (:to :community-systems-administration/PhysicalAiMeasurement)
+    (:foreign-key :community-systems-administration/systemId))
+
+  (relation :community-systems-administration/governanceDecisionReferences
+    (:from :community-systems-administration/GovernanceDecision)
+    (:to :community-systems-administration/MaintenanceWindow)
+    (:foreign-key :community-systems-administration/decisionId))
+
+  (action :community-systems-administration/submit-change-request
+    (:target :community-systems-administration/ChangeRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new change request entering the langgraph intake pipeline for governance evaluation."))
+
+  (action :community-systems-administration/approve-governance-decision
+    (:target :community-systems-administration/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human-in-the-loop approval of a governor decision, satisfying the human-approval interrupt requirement."))
+
+  (action :community-systems-administration/register-change-freeze
+    (:target :community-systems-administration/ChangeFreeze)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new change freeze interval on a managed system; urgency does not override."))
+
+  (action :community-systems-administration/record-physical-ai-measurement
+    (:target :community-systems-administration/PhysicalAiMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingests a measurement from the physical-AI bot for interval arithmetic validation."))
+
+  (action :community-systems-administration/open-maintenance-window
+    (:target :community-systems-administration/MaintenanceWindow)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new approved maintenance window for a managed system."))
+
+)
