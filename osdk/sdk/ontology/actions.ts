@@ -1,5 +1,3 @@
-export { approveGovernanceDecision } from './actions/approveGovernanceDecision.js';
-export { openMaintenanceWindow } from './actions/openMaintenanceWindow.js';
-export { recordPhysicalAiMeasurement } from './actions/recordPhysicalAiMeasurement.js';
-export { registerChangeFreeze } from './actions/registerChangeFreeze.js';
-export { submitChangeRequest } from './actions/submitChangeRequest.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

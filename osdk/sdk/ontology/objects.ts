@@ -1,6 +1,6 @@
-export { ChangeFreeze } from './objects/ChangeFreeze.js';
-export { ChangeRequest } from './objects/ChangeRequest.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { MaintenanceWindow } from './objects/MaintenanceWindow.js';
-export { ManagedSystem } from './objects/ManagedSystem.js';
-export { PhysicalAiMeasurement } from './objects/PhysicalAiMeasurement.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2522ConceptNode } from './objects/Isco2522ConceptNode.js';
+export { Isco2522CrosswalkEdge } from './objects/Isco2522CrosswalkEdge.js';
+export { Isco2522Receipt } from './objects/Isco2522Receipt.js';
+export { Isco2522SchemeEntry } from './objects/Isco2522SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

@@ -8,19 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace openMaintenanceWindow {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    decisionId: {
-      displayName: 'DecisionId';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -28,12 +40,6 @@ export namespace openMaintenanceWindow {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    endTimestamp: {
-      displayName: 'EndTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,26 +53,32 @@ export namespace openMaintenanceWindow {
       nullable: false;
       type: 'string';
     };
-    isRecurring: {
-      displayName: 'IsRecurring';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    startTimestamp: {
-      displayName: 'StartTimestamp';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    systemId: {
-      displayName: 'SystemId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    systemRef: {
-      displayName: 'SystemRef';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,20 +89,8 @@ export namespace openMaintenanceWindow {
       nullable: true;
       type: 'timestamp';
     };
-    urgencyLevel: {
-      displayName: 'UrgencyLevel';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     validationDigest: {
       displayName: 'ValidationDigest';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    windowId: {
-      displayName: 'WindowId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,105 +98,105 @@ export namespace openMaintenanceWindow {
   };
 
   /**
-   * Creates a new approved maintenance window for a managed system.
+   * Record a verified crosswalk edge from ISCO-2522.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decisionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly endTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRecurring?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly startTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly systemId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly systemRef: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly urgencyLevel?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly windowId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new approved maintenance window for a managed system.
+     * Record a verified crosswalk edge from ISCO-2522.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: openMaintenanceWindow.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<openMaintenanceWindow.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new approved maintenance window for a managed system.
+ * Record a verified crosswalk edge from ISCO-2522.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [decisionId]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} endTimestamp
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRecurring]
- * @param {ActionParam.PrimitiveType<"timestamp">} startTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [systemId]
- * @param {ActionParam.PrimitiveType<"string">} systemRef
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [urgencyLevel]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} windowId
  */
-export interface openMaintenanceWindow extends ActionDefinition<openMaintenanceWindow.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'openMaintenanceWindow';
-    description: 'Creates a new approved maintenance window for a managed system.';
-    displayName: 'Open Maintenance Window';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-2522.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      MaintenanceWindow: {
+      Isco2522CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: openMaintenanceWindow.ParamsDefinition;
-    rid: 'ri.action.open-maintenance-window';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'open-maintenance-window';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: openMaintenanceWindow.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'openMaintenanceWindow';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'open-maintenance-window';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const openMaintenanceWindow: openMaintenanceWindow = {
-  apiName: 'openMaintenanceWindow',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'open-maintenance-window',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
