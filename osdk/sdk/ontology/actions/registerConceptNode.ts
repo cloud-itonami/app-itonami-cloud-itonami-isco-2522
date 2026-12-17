@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordPhysicalAiMeasurement {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidence: {
-      displayName: 'Confidence';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,40 +59,34 @@ export namespace recordPhysicalAiMeasurement {
       nullable: false;
       type: 'string';
     };
-    intervalEnd: {
-      displayName: 'IntervalEnd';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    intervalStart: {
-      displayName: 'IntervalStart';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
-    measuredAt: {
-      displayName: 'MeasuredAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    measurementId: {
-      displayName: 'MeasurementId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    systemId: {
-      displayName: 'SystemId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    systemRef: {
-      displayName: 'SystemRef';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +104,16 @@ export namespace recordPhysicalAiMeasurement {
   };
 
   /**
-   * Ingests a measurement from the physical-AI bot for interval arithmetic validation.
+   * Deterministically register a ISCO-2522 concept node from the official codebook.
    */
   export interface Params {
-    readonly confidence?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,15 @@ export namespace recordPhysicalAiMeasurement {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly intervalEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly intervalStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly measuredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly measurementId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly systemId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly systemRef: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace recordPhysicalAiMeasurement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingests a measurement from the physical-AI bot for interval arithmetic validation.
+     * Deterministically register a ISCO-2522 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordPhysicalAiMeasurement.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordPhysicalAiMeasurement.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Ingests a measurement from the physical-AI bot for interval arithmetic validation.
+ * Deterministically register a ISCO-2522 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [confidence]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [intervalEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} intervalStart
- * @param {ActionParam.PrimitiveType<"timestamp">} measuredAt
- * @param {ActionParam.PrimitiveType<"string">} measurementId
- * @param {ActionParam.PrimitiveType<"string">} [systemId]
- * @param {ActionParam.PrimitiveType<"string">} systemRef
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordPhysicalAiMeasurement extends ActionDefinition<recordPhysicalAiMeasurement.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordPhysicalAiMeasurement';
-    description: 'Ingests a measurement from the physical-AI bot for interval arithmetic validation.';
-    displayName: 'Record Physical AI Measurement';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-2522 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      PhysicalAiMeasurement: {
+      Isco2522ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordPhysicalAiMeasurement.ParamsDefinition;
-    rid: 'ri.action.record-physical-ai-measurement';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-physical-ai-measurement';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: recordPhysicalAiMeasurement.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'recordPhysicalAiMeasurement';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'record-physical-ai-measurement';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordPhysicalAiMeasurement: recordPhysicalAiMeasurement = {
-  apiName: 'recordPhysicalAiMeasurement',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'record-physical-ai-measurement',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

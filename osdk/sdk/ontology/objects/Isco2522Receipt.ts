@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManagedSystem } from './ManagedSystem.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { Isco2522SchemeEntry } from './Isco2522SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,29 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaintenanceWindow {
+export namespace Isco2522Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decisionId'
     | 'egressPermitted'
-    | 'endTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRecurring'
-    | 'startTimestamp'
-    | 'systemId'
-    | 'systemRef'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'urgencyLevel'
     | 'validationDigest'
-    | 'windowId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governanceDecision: $SingleLinkAccessor<GovernanceDecision>;
-    readonly managedSystem: $SingleLinkAccessor<ManagedSystem>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2522SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,21 +52,9 @@ export namespace MaintenanceWindow {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EndTimestamp'
-     */
-    readonly endTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +70,39 @@ export namespace MaintenanceWindow {
     /**
      *   property status: active
      *
-     *   display name: 'IsRecurring'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRecurring: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly startTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SystemId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly systemId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SystemRef'
+     *   display name: 'RootCid'
      */
-    readonly systemRef: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,53 +112,47 @@ export namespace MaintenanceWindow {
     /**
      *   property status: active
      *
-     *   display name: 'UrgencyLevel'
-     */
-    readonly urgencyLevel: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'WindowId'
+     *   display name: 'VerifiedAt'
      */
-    readonly windowId: $PropType['string'];
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaintenanceWindow, MaintenanceWindow.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2522Receipt, Isco2522Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaintenanceWindow.Props = keyof MaintenanceWindow.Props,
-  > = $Osdk.Instance<MaintenanceWindow, OPTIONS, K>;
+    K extends keyof Isco2522Receipt.Props = keyof Isco2522Receipt.Props,
+  > = $Osdk.Instance<Isco2522Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaintenanceWindow.Props = keyof MaintenanceWindow.Props,
+    K extends keyof Isco2522Receipt.Props = keyof Isco2522Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaintenanceWindow extends $ObjectTypeDefinition {
+export interface Isco2522Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaintenanceWindow';
-  primaryKeyApiName: 'windowId';
+  apiName: 'Isco2522Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaintenanceWindow.ObjectSet;
-    props: MaintenanceWindow.Props;
-    linksType: MaintenanceWindow.Links;
-    strictProps: MaintenanceWindow.StrictProps;
-    requiredProps: 'windowId';
-    apiName: 'MaintenanceWindow';
-    description: 'A time-bounded window during which approved changes may be applied to a managed system.';
-    displayName: 'Maintenance Window';
+    objectSet: Isco2522Receipt.ObjectSet;
+    props: Isco2522Receipt.Props;
+    linksType: Isco2522Receipt.Links;
+    strictProps: Isco2522Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2522Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2522.';
+    displayName: 'ISCO-2522 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,19 +160,24 @@ export interface MaintenanceWindow extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceDecision: $ObjectMetadata.Link<GovernanceDecision, false>;
-      managedSystem: $ObjectMetadata.Link<ManagedSystem, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2522SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'windowId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +187,9 @@ export interface MaintenanceWindow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EndTimestamp'
-       */
-      endTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,27 +205,39 @@ export interface MaintenanceWindow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRecurring'
+       *   display name: 'OntologyVerificationState'
        */
-      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartTimestamp'
+       *   display name: 'ReceiptId'
        */
-      startTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SystemId'
+       *   display name: 'RepositoryAnchorId'
        */
-      systemId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SystemRef'
+       *   display name: 'RootCid'
        */
-      systemRef: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,37 +247,31 @@ export interface MaintenanceWindow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UrgencyLevel'
-       */
-      urgencyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'WindowId'
+       *   display name: 'VerifiedAt'
        */
-      windowId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MaintenanceWindow';
+    rid: 'ri.Isco2522Receipt';
     status: 'ACTIVE';
-    titleProperty: 'windowId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaintenanceWindow = {
+export const Isco2522Receipt = {
   type: 'object',
-  apiName: 'MaintenanceWindow',
+  apiName: 'Isco2522Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'windowId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaintenanceWindow',
+    rid: 'ri.Isco2522Receipt',
   },
-} satisfies MaintenanceWindow & { internalDoNotUseMetadata: { rid: string } } as MaintenanceWindow;
+} satisfies Isco2522Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2522Receipt;
